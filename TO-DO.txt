@@ -1,0 +1,7 @@
+TO-DO List:
+- Remove the `asd=0` debug stub.
+- Extract universal constants (`R`) to a shared file.
+- Add input validation (non-negative concentrations, physical temperature bounds).
+- Consider extending to 3+ components (H₂O for humid air, O₂ for realistic air).
+- Evaluate whether a dynamic pressure equation is needed for rapid blowdown steps.
+- Add unit tests for each library (`TestIsotherm.m`, `TestThermo.m`) to catch regressions.
