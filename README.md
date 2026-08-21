@@ -351,10 +351,10 @@ This is the characteristic time for the adsorption wave to propagate through the
 ## 4. Overall System Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
+┌───────────────────────────────────────────────────────────-─┐
 │  PSA Cycle: Adsorption → Blowdown → Evacuation → Pressurise │
-│  (Sequential ODE solves, final state → next initial condition)│
-└─────────────────────────────────────────────────────────────┘
+│(Sequential ODE solves, final state → next initial condition)│
+└────────────────────────────────────────────────────────────-┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────┐
@@ -382,7 +382,7 @@ This is the characteristic time for the adsorption wave to propagate through the
 ┌─────────────────────────────────────────────────────────────┐
 │  Sub-Libraries                                              │
 │  • Thermodynamics_Library  → μ, Cp, D_ij, D_mix, D_ax       │
-│  • Isotherm_Library      → q_eq, dq/dP                      │
+│  • Isotherm_Library        → q_eq, dq/dP                    │
 │  • MassTransferLibrary     → k_pore, k_crystal              │
 │  • Solver_Library          → TVD/UDS convection, FVM disp   │
 └─────────────────────────────────────────────────────────────┘
