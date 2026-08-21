@@ -440,7 +440,8 @@ The code is well-commented, logically structured, and performance-oriented. Mino
 3. Add input validation (non-negative concentrations, physical temperature bounds).
 4. Consider extending to 3+ components (H₂O for humid air, O₂ for realistic air).
 5. Evaluate whether a dynamic pressure equation is needed for rapid blowdown steps.
-6. Add unit tests for each library (`TestIsotherm.m`, `TestThermo.m`) to catch regressions.```
+6. Add unit tests for each library (`TestIsotherm.m`, `TestThermo.m`) to catch regressions.
+```matlab
 dC_i/dt = -(v_sc/L)/ε_b · conv(C_i) + (ε_b·D_ax/L²)·(c_tot_sc/c_sc)·disp(C_i)
           - ((1-ε_b)/ε_b)·φ_s·k_p·por·(C_i - C_i,pore) / c_sc
 ```
