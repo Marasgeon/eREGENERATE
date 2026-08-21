@@ -5,8 +5,7 @@ This repository contains a **non-isothermal, multicomponent, fixed-bed adsorptio
 # Expert Engineering Report: Direct Air Capture (DAC) MATLAB Simulation Suite
 
 **Date:** 2026-06-02  
-**Project:** Work Package 6 (EREGENERATE)  
-**Reviewer:** Senior Engineer / Simulation Architect  
+**Project:** Work Package 6 (EREGENERATE)   
 **Scope:** Complete code audit and technical analysis of non-isothermal PSA/DAC simulation files.
 
 ---
