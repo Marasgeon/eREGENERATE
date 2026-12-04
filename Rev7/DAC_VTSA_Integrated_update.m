@@ -301,17 +301,17 @@ function [Y_css, t_profiles, Y_profiles, KPI, CTRL_LOG, STEP] = DAC_VTSA_Integra
     %% ════════════════════════════════════════════════════════════════════
     %  9. STARTUP BANNER
     %% ════════════════════════════════════════════════════════════════════
-    fprintf('\n╔════════════════════════════════════════════════════════════╗\n');
+    fprintf('\n╔══════════════════════════════════════════════════════════════╗\n');
     fprintf('║  DAC VTSA Rev 7 — 5-Step Cycle + Infosheet (DAC) KPIs        ║\n');
     fprintf('╠══════════════════════════════════════════════════════════════╣\n');
-    fprintf('║  Mode: %-6s                                                  ║\n', ControlMode);
-    fprintf('║  PI#1 Blower  e=SP−y    Kp=%8.1f Ki=%6.1f Ti=%3.0f s      ║\n', Kp_blow,Ki_blow,Kp_blow/Ki_blow);
+    fprintf('║  Mode: %-6s                                                ║\n', ControlMode);
+    fprintf('║  PI#1 Blower  e=SP−y    Kp=%8.1f Ki=%6.1f Ti=%3.0f s       ║\n', Kp_blow,Ki_blow,Kp_blow/Ki_blow);
     fprintf('║  PI#2 VacPump e=P−SP    Kp=%.3f Ki=%.0e Ti=%3.0f s           ║\n', Kp_vac,Ki_vac,Kp_vac/Ki_vac);
-    fprintf('║  PI#3 Heater  e=SP−T    Kp=%6.0f Ki=%6.1f Ti=%3.0f s      ║\n', Kp_heat,Ki_heat,Kp_heat/Ki_heat);
+    fprintf('║  PI#3 Heater  e=SP−T    Kp=%6.0f Ki=%6.1f Ti=%3.0f s         ║\n', Kp_heat,Ki_heat,Kp_heat/Ki_heat);
     fprintf('╠══════════════════════════════════════════════════════════════╣\n');
-    fprintf('║  y_switch=%.0f ppm  P_vac=%.0f Pa  T_des=%.1f K  UA=%.0f W/K ║\n', ...
+    fprintf('║  y_switch=%.0f ppm  P_vac=%.0f Pa  T_des=%.1f K  UA=%.0f W/K  ║\n', ...
             y_CO2_switch*1e6, P_evac_target, T_des_target, UA_cool);
-    fprintf('║  d_h=%.2f mm  Cv_eff=%.2e Nm³/s/Pa^0.5                       ║\n', d_h_m*1e3, Cv_eff);
+    fprintf('║  d_h=%.2f mm  Cv_eff=%.2e Nm³/s/Pa^0.5                   ║\n', d_h_m*1e3, Cv_eff);
     fprintf('╚══════════════════════════════════════════════════════════════╝\n\n');
     fprintf('%-5s|%-10s|%-9s|%-9s|%-9s|%-9s|%-8s\n', ...
             'Cyc','L2','WC_CO2','WC_H2O','dq_prof','dT_prof','dTmax[K]');
@@ -654,35 +654,35 @@ function [Y_css, t_profiles, Y_profiles, KPI, CTRL_LOG, STEP] = DAC_VTSA_Integra
 
     fprintf('\n');
     fprintf('╔══════════════════════════════════════════════════════════╗\n');
-    fprintf('║  KPI — CSS final cycle (Rev 7)                          ║\n');
+    fprintf('║  KPI — CSS final cycle (Rev 7)                           ║\n');
     fprintf('╠══════════════════════════════════════════════════════════╣\n');
-    fprintf('║  CO2 captured/cycle     : %9.5f kg                 ║\n', m_CO2_kg);
-    fprintf('║  H2O co-desorbed        : %9.5f kg                 ║\n', m_H2O_kg);
-    fprintf('║  WC CO2 / H2O           : %.4f / %.4f mol/kg       ║\n', WC_CO2, WC_H2O);
-    fprintf('║  Sorbent utilisation    : %5.1f %%                    ║\n', sorb_util);
-    fprintf('║  Cycle time             : %6.0f s (%.2f h)         ║\n', cycle_time_s, cycle_time_s/3600);
-    fprintf('║  Plant throughput (2 bed): %6.1f kg/d               ║\n', plant_thr_kg_per_day);
+    fprintf('║  CO2 captured/cycle     : %9.5f kg                   ║\n', m_CO2_kg);
+    fprintf('║  H2O co-desorbed        : %9.5f kg                   ║\n', m_H2O_kg);
+    fprintf('║  WC CO2 / H2O           : %.4f / %.4f mol/kg         ║\n', WC_CO2, WC_H2O);
+    fprintf('║  Sorbent utilisation    : %5.1f %%                        ║\n', sorb_util);
+    fprintf('║  Cycle time             : %6.0f s (%.2f h)              ║\n', cycle_time_s, cycle_time_s/3600);
+    fprintf('║  Plant throughput (2 bed): %6.1f kg/d                   ║\n', plant_thr_kg_per_day);
     fprintf('╠══════════════════════════════════════════════════════════╣\n');
-    fprintf('║  Heater                 : %8.3f MJ                ║\n', E_heat_J/1e6);
-    fprintf('║  Blower (Darcy-W)       : %8.3f MJ                ║\n', E_blow_J/1e6);
-    fprintf('║  Evac. vacuum (eta-map) : %8.3f MJ                ║\n', E_evac_J/1e6);
-    fprintf('║  Des.  vacuum (eta-map) : %8.3f MJ                ║\n', E_desvac_J/1e6);
-    fprintf('║  H2O penalty (55kJ/mol) : %8.3f MJ                ║\n', E_H2O_J/1e6);
+    fprintf('║  Heater                 : %8.3f MJ                    ║\n', E_heat_J/1e6);
+    fprintf('║  Blower (Darcy-W)       : %8.3f MJ                    ║\n', E_blow_J/1e6);
+    fprintf('║  Evac. vacuum (eta-map) : %8.3f MJ                    ║\n', E_evac_J/1e6);
+    fprintf('║  Des.  vacuum (eta-map) : %8.3f MJ                    ║\n', E_desvac_J/1e6);
+    fprintf('║  H2O penalty (55kJ/mol) : %8.3f MJ                    ║\n', E_H2O_J/1e6);
     fprintf('╠══════════════════════════════════════════════════════════╣\n');
-    fprintf('║  Specific heat  : %6.2f GJ/tCO2   [%4.1f-%4.1f] %s   ║\n', ...
+    fprintf('║  Specific heat  : %6.2f GJ/tCO2   [%4.1f-%4.1f] %s      ║\n', ...
             KPI.E_heat_GJ_tCO2, H_lo, H_hi, pf(passH));
-    fprintf('║  Specific elec. : %6.0f kWh/tCO2  [%3.0f-%3.0f] %s   ║\n', ...
+    fprintf('║  Specific elec. : %6.0f kWh/tCO2  [%3.0f-%3.0f] %s        ║\n', ...
             KPI.E_elec_kWh_tCO2, E_lo, E_hi, pf(passE));
-    fprintf('║  Total energy   : %6.2f GJ/tCO2                    ║\n', KPI.E_total_GJ_tCO2);
-    fprintf('║  CO2 purity     : %6.2f %%          [%4.1f-%4.1f] %s   ║\n', ...
+    fprintf('║  Total energy   : %6.2f GJ/tCO2                         ║\n', KPI.E_total_GJ_tCO2);
+    fprintf('║  CO2 purity     : %6.2f %%          [%4.1f-%4.1f] %s     ║\n', ...
             purity_pct, P_lo, P_hi, pf(passP));
-    fprintf('║  Capture eff.   : %6.2f %%          [%4.0f]      %s   ║\n', ...
+    fprintf('║  Capture eff.   : %6.2f %%          [%4.0f]      %s     ║\n', ...
             capture_eff_pct, CE, pf(passC));
-    fprintf('║  Recovery       : %6.2f %%                              ║\n', recovery_pct);
-    fprintf('║  Productivity   : %6.2f kg/m3/h                       ║\n', productivity);
-    fprintf('║  Cooling water  : %6.4f t/tCO2   [~%.3f]     %s   ║\n', ...
+    fprintf('║  Recovery       : %6.2f %%                               ║\n', recovery_pct);
+    fprintf('║  Productivity   : %6.2f kg/m3/h                         ║\n', productivity);
+    fprintf('║  Cooling water  : %6.4f t/tCO2   [~%.3f]     %s      ║\n', ...
             cool_w_t_t, CW, pf(passW));
-    fprintf('║  Adsorbent      : %6.4f t/tCO2   [~%.3f]     %s   ║\n', ...
+    fprintf('║  Adsorbent      : %6.4f t/tCO2   [~%.3f]     %s    ║\n', ...
             adsorb_t_t, AD, pf(passA));
     fprintf('╚══════════════════════════════════════════════════════════╝\n');
     CTRL_LOG.t_ads    = LOG_t_ads;  CTRL_LOG.y_CO2   = LOG_y_ads;
